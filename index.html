@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digit Reader — draw a digit, watch a neural net read it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.22.0/tf.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">in-browser convnet</div>
+    <h1>Digit Reader</h1>
+    <p>Draw a single digit, 0 through 9. A small convolutional network trains right here in your browser — on digit shapes generated on the fly, no external dataset download — then reads back what you drew.</p>
+  </header>
+
+  <div class="status" id="status">
+    <div class="dot"></div>
+    <span id="statusText">Warming up…</span>
+    <div class="track"><div class="fill" id="statusFill"></div></div>
+  </div>
+
+  <main>
+    <div class="panel">
+      <h2>Draw here</h2>
+      <div class="canvas-shell disabled" id="canvasShell">
+        <canvas id="draw" width="280" height="280"></canvas>
+        <div class="canvas-hint" id="canvasHint">model is training —<br>hang tight…</div>
+      </div>
+      <div class="row">
+        <button class="primary" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Reading</h2>
+      <div class="predict-top">
+        <div class="big-digit empty" id="bigDigit">–</div>
+        <div class="confidence-readout" id="confidenceReadout">
+          Draw a digit on the left.<br>The model's best guess and its confidence will show up here.
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </main>
+
+  <footer>
+    Model: 2× conv/pool → dense(softmax), trained for a few seconds on synthetically rendered digits (varied fonts, rotation, scale, noise) entirely client-side via TensorFlow.js. No external dataset, no server — everything happens in this tab. Demo-level accuracy, not production grade.
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
